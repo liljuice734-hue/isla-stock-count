@@ -31,7 +31,7 @@ const ONE = "2000000010014", TWO = "2000000010021", film = join(work, "camera.y4
 writeFileSync(film, Buffer.concat([Buffer.from("YUV4MPEG2 W640 H360 F5:1 Ip A1:1 C420\n"), ...[ONE, "", TWO].flatMap((c) => Array(10).fill(frame(c)))]));
 
 // --- a small server for the built files
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".png": "image/png", ".woff2": "font/woff2", ".csv": "text/csv", ".webmanifest": "application/manifest+json" };
+const types = { ".txt": "text/plain; charset=utf-8", ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".png": "image/png", ".woff2": "font/woff2", ".csv": "text/csv", ".webmanifest": "application/manifest+json" };
 let newer = false;
 const serve = () => new Promise((ready) => {
   const server = createServer((request, response) => {
@@ -89,6 +89,10 @@ try {
   await assert.rejects(fetch(URL_));
   await send("Page.reload", { ignoreCache: false });
   await until("the app opens offline", `document.querySelector("h1") && performance.now() < 14000`);
+  await click("Open-source licences");
+  await until("the licences open offline", `document.body.innerText.includes("zxing-wasm")`);
+  await send("Page.navigate", { url: URL_ });
+  await until("the app opens again", `document.querySelector("h1")`);
   await click("Use the sample list");
   await until("the list loads offline", `document.body.innerText.includes("12 products on this device")`);
   await run(`document.querySelector("[name=name]").value="Offline test"`);

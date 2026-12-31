@@ -75,6 +75,7 @@ export default function Home({ products, counts, refresh }: { products: Product[
           <button onClick={sample}>Use the sample list</button>
         </div>
       </section>
+      <footer>Demo by IslaTech. The sample products are invented. <a href="./licences.txt">Open-source licences</a></footer>
     </>
   );
 }

@@ -17,7 +17,8 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || url.origin !== location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const saved = await cache.match(event.request.mode === "navigate" ? "./" : event.request, { ignoreSearch: true });
+    const isApp = event.request.mode === "navigate" && !url.pathname.endsWith(".txt");
+    const saved = await cache.match(isApp ? "./" : event.request, { ignoreSearch: true });
     return saved ?? fetch(event.request);
   })());
 });

@@ -67,3 +67,5 @@ label { font-weight: 600; }
 .over b, .unlisted b { color: #94440f; }
 .match b { color: var(--good); }
 @media (max-width: 480px) { .rows li { gap: .6rem; } }
+footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); }
+footer a { color: inherit; }

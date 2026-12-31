@@ -2,6 +2,8 @@
 
 Count shop stock by scanning barcodes with a phone, then see what is short, over or missed. It installs like an app and works without internet.
 
+**Try it:** https://liljuice734-hue.github.io/isla-stock-count/
+
 ![Scanning](docs/screenshots/scan.jpg)
 
 The products are invented. There is no server and no account: the product list and counts stay on the phone.
@@ -25,7 +27,7 @@ npm run build
 npm run preview
 ```
 
-Open http://127.0.0.1:8040. Phones only allow the camera and installing from a secure `https` address, so host the `dist` folder on any static https host to use it on a phone.
+Open http://127.0.0.1:8040. Phones only allow the camera and installing from a secure `https` address, so use the link above on a phone, or host the `dist` folder on any static https host. Every push to `main` is tested, then published to GitHub Pages.
 
 ## Tests
 
